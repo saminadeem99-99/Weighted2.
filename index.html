@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weighted.</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#000;--surface:#0a0a0a;--card:#111;--border:rgba(255,255,255,.06);
+  --t1:#fff;--t2:rgba(255,255,255,.5);--t3:rgba(255,255,255,.3);
+  --lime:#cbff44;--lime-soft:rgba(203,255,68,.08);--lime-glow:rgba(203,255,68,.15);
+  --sans:'Inter',system-ui,sans-serif;--serif:'Playfair Display',Georgia,serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t2);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-size:16px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::-webkit-scrollbar{width:0;background:transparent}
+
+/* ── NAV ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 clamp(1.5rem,4vw,3rem);height:64px;display:flex;align-items:center;justify-content:space-between;transition:background .4s,backdrop-filter .4s}
+.nav.solid{background:rgba(0,0,0,.65);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px)}
+.nav-brand{display:flex;align-items:center;gap:.55rem}
+.nav-brand img{height:18px}
+.nav-brand span{font-weight:600;font-size:.95rem;color:var(--t1);letter-spacing:-.02em}
+.nav-brand em{font-style:normal;color:var(--lime)}
+.nav-r{display:flex;align-items:center;gap:2rem}
+.nav-r a{font-size:.8rem;font-weight:500;color:var(--t3);transition:color .25s;letter-spacing:.01em}
+.nav-r a:hover{color:var(--t1)}
+.nav-btn{background:var(--lime);color:#000;font-size:.78rem;font-weight:600;padding:.55rem 1.3rem;border-radius:100px;transition:transform .25s,box-shadow .3s}
+.nav-btn:hover{transform:scale(1.04);box-shadow:0 0 20px var(--lime-glow)}
+
+/* ── HERO ── */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:7rem 2rem 4rem;position:relative}
+.hero-sub{font-size:.72rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--lime);margin-bottom:1.5rem}
+.hero h1{font-family:var(--serif);font-size:clamp(3rem,8vw,7rem);font-weight:400;color:var(--t1);line-height:.95;letter-spacing:-.03em;margin-bottom:1.5rem}
+.hero h1 i{color:var(--lime)}
+.hero-p{font-size:clamp(.95rem,1.8vw,1.15rem);color:var(--t2);line-height:1.7;max-width:440px;margin-bottom:2.5rem;font-weight:300}
+.hero-ctas{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+.btn-a{background:var(--lime);color:#000;border:none;padding:.9rem 2rem;font-family:var(--sans);font-size:.85rem;font-weight:600;border-radius:100px;cursor:pointer;transition:transform .25s var(--ease),box-shadow .3s;letter-spacing:.01em}
+.btn-a:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--lime-glow)}
+.btn-b{background:transparent;color:var(--t1);border:1px solid var(--border);padding:.9rem 2rem;font-family:var(--sans);font-size:.85rem;font-weight:500;border-radius:100px;cursor:pointer;transition:border-color .3s,color .3s}
+.btn-b:hover{border-color:var(--lime);color:var(--lime)}
+.hero-scroll{position:absolute;bottom:2rem;display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.hero-scroll span{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--t3)}
+.hero-scroll div{width:1px;height:32px;background:linear-gradient(var(--lime),transparent);animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:.3;transform:scaleY(.5);transform-origin:top}50%{opacity:1;transform:scaleY(1)}}
+
+/* ── PRODUCT HERO IMAGE ── */
+.product-hero{padding:0 clamp(1rem,5vw,6rem);margin-top:-2rem;position:relative;z-index:2}
+.product-hero-inner{max-width:900px;margin:0 auto;position:relative;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--border);cursor:pointer}
+.product-hero-inner img{width:100%;transition:opacity .5s ease}
+.product-hero-inner img.hide{opacity:0;position:absolute;top:0;left:0}
+.product-hero-inner img.show{opacity:1;position:relative}
+.ph-label{position:absolute;bottom:1.2rem;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);backdrop-filter:blur(12px);padding:.4rem 1rem;border-radius:100px;font-size:.65rem;font-weight:500;color:var(--t2);border:1px solid var(--border);transition:opacity .3s;white-space:nowrap}
+.product-hero-inner:hover .ph-label{color:var(--lime)}
+
+/* ── FULL WIDTH SECTIONS ── */
+.sec{padding:clamp(5rem,10vw,9rem) clamp(1.5rem,4vw,3rem)}
+.sec-center{text-align:center;display:flex;flex-direction:column;align-items:center}
+.label{font-size:.65rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--lime);margin-bottom:.8rem}
+.title{font-family:var(--serif);font-size:clamp(1.8rem,4.5vw,3.2rem);font-weight:400;color:var(--t1);line-height:1.1;letter-spacing:-.02em;margin-bottom:.8rem}
+.subtitle{font-size:.95rem;color:var(--t2);line-height:1.7;max-width:440px;font-weight:300}
+
+/* ── FEATURES ── */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;max-width:1100px;margin:3.5rem auto 0;background:var(--border);border-radius:20px;overflow:hidden;border:1px solid var(--border)}
+.feat{background:var(--surface);padding:2.5rem;transition:background .4s}
+.feat:hover{background:var(--card)}
+.feat-icon{width:36px;height:36px;border-radius:10px;background:var(--lime-soft);display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem}
+.feat-icon svg{width:18px;height:18px;stroke:var(--lime);fill:none;stroke-width:1.5}
+.feat h3{font-size:.92rem;font-weight:600;color:var(--t1);margin-bottom:.4rem;letter-spacing:-.01em}
+.feat p{font-size:.83rem;color:var(--t3);line-height:1.65;font-weight:300}
+
+/* ── HORIZONTAL GALLERY ── */
+.gallery-sec{padding:clamp(5rem,10vw,9rem) 0}
+.gallery-header{padding:0 clamp(1.5rem,4vw,3rem);margin-bottom:2.5rem}
+.gallery-track{display:flex;gap:1.2rem;padding:0 clamp(1.5rem,4vw,3rem);overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab}
+.gallery-track::-webkit-scrollbar{display:none}
+.gallery-track:active{cursor:grabbing}
+.g-card{flex:0 0 clamp(280px,30vw,380px);scroll-snap-align:start;border-radius:20px;overflow:hidden;position:relative;border:1px solid var(--border);background:var(--card);transition:transform .4s var(--ease)}
+.g-card:hover{transform:scale(.98)}
+.g-card img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .6s var(--ease)}
+.g-card:hover img{transform:scale(1.04)}
+.g-card-info{position:absolute;bottom:0;left:0;right:0;padding:1.5rem;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.g-card-tag{font-size:.58rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--lime);margin-bottom:.25rem}
+.g-card-info h3{font-family:var(--serif);font-size:1.3rem;color:var(--t1);margin-bottom:.2rem}
+.g-card-info p{font-size:.78rem;color:var(--t3);line-height:1.5;font-weight:300}
+
+/* ── PRODUCT DETAIL ── */
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);max-width:1100px;margin:0 auto;align-items:center}
+.detail-img{border-radius:20px;overflow:hidden;border:1px solid var(--border);background:var(--card)}
+.detail-img img{width:100%}
+.detail-body .label{text-align:left}
+.detail-body .title{text-align:left;font-size:clamp(1.6rem,3vw,2.4rem)}
+.detail-body p{color:var(--t2);line-height:1.75;font-size:.92rem;font-weight:300;margin-bottom:1.5rem}
+.detail-points{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:2rem}
+.detail-points li{display:flex;align-items:center;gap:.7rem;font-size:.85rem;color:var(--t2);font-weight:400}
+.detail-points li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--lime);flex-shrink:0}
+.price-tag{font-family:var(--serif);font-size:2.4rem;color:var(--t1);margin-bottom:.2rem;letter-spacing:-.02em}
+.price-tag small{font-family:var(--sans);font-size:.8rem;color:var(--t3);font-weight:400}
+.price-sub{font-size:.78rem;color:var(--t3);margin-bottom:1.5rem}
+.detail .btn-a{display:inline-block;text-align:center}
+
+/* ── COMPARISON ── */
+.comp-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;max-width:900px;margin:3rem auto 0;border-radius:20px;overflow:hidden;border:1px solid var(--border)}
+.comp-cell{padding:1.1rem 1.4rem;font-size:.84rem;border-bottom:1px solid var(--border);background:var(--surface);transition:background .3s}
+.comp-cell:nth-child(3n+2),.comp-cell:nth-child(3n+3){text-align:center}
+.comp-grid .head{font-size:.62rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--t3);background:var(--card)}
+.comp-grid .head:last-child{color:var(--lime)}
+.comp-cell.f{color:var(--t2);font-weight:500}
+.comp-cell.bad{color:#e05555}
+.comp-cell.good{color:var(--lime);font-weight:600}
+.comp-grid > .comp-cell:nth-last-child(-n+3){border-bottom:none}
+.comp-grid:hover .comp-cell{background:var(--surface)}
+
+/* ── STATS ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);max-width:1000px;margin:3.5rem auto 0;border-radius:20px;overflow:hidden;border:1px solid var(--border);background:var(--border)}
+.stat{background:var(--surface);padding:2.2rem 1.5rem;text-align:center;transition:background .3s}
+.stat:hover{background:var(--card)}
+.stat-n{font-family:var(--serif);font-size:2.2rem;color:var(--t1);letter-spacing:-.02em}
+.stat-d{font-size:.7rem;color:var(--t3);margin-top:.3rem;font-weight:400;letter-spacing:.02em}
+
+/* ── CTA ── */
+.cta-box{max-width:520px;margin:0 auto;text-align:center}
+.cta-form{display:flex;gap:.5rem;margin-top:2rem;background:var(--card);border:1px solid var(--border);border-radius:100px;padding:.3rem .3rem .3rem 1.3rem;transition:border-color .3s}
+.cta-form:focus-within{border-color:rgba(203,255,68,.25)}
+.cta-form input{flex:1;background:transparent;border:none;color:var(--t1);font-family:var(--sans);font-size:.88rem;outline:none;min-width:0;font-weight:300}
+.cta-form input::placeholder{color:var(--t3)}
+.cta-form button{background:var(--lime);border:none;padding:.7rem 1.5rem;border-radius:100px;font-family:var(--sans);font-size:.78rem;font-weight:600;color:#000;cursor:pointer;white-space:nowrap;transition:transform .25s var(--ease)}
+.cta-form button:hover{transform:scale(1.04)}
+.cta-ok{display:none;color:var(--lime);font-size:.82rem;margin-top:.8rem}
+
+/* ── FOOTER ── */
+footer{padding:4rem clamp(1.5rem,4vw,3rem) 2rem;border-top:1px solid var(--border)}
+.ft-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2.5rem}
+.ft-logo{display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem}
+.ft-logo img{height:16px}
+.ft-logo span{font-weight:600;font-size:.9rem;color:var(--t1)}
+.ft-logo em{font-style:normal;color:var(--lime)}
+.ft-tagline{font-family:var(--serif);font-style:italic;font-size:.8rem;color:var(--t3)}
+.ft-col h4{font-size:.58rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--t3);margin-bottom:.9rem}
+.ft-col a{display:block;font-size:.82rem;color:var(--t3);margin-bottom:.55rem;transition:color .25s;font-weight:400}
+.ft-col a:hover{color:var(--t1)}
+.ft-btm{max-width:1100px;margin:3rem auto 0;padding-top:1.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:.68rem;color:var(--t3)}
+
+/* ── ANIMATIONS ── */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.v{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .nav-r a:not(.nav-btn){display:none}
+  .features{grid-template-columns:1fr}
+  .detail{grid-template-columns:1fr}
+  .comp-grid{grid-template-columns:1fr 1fr 1fr;font-size:.75rem}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .ft-inner{grid-template-columns:1fr 1fr}
+  .cta-form{flex-direction:column;border-radius:16px;padding:.8rem}
+  .cta-form button{border-radius:10px}
+}
+@media(max-width:600px){
+  .hero h1{font-size:clamp(2.5rem,12vw,4rem)}
+  .features{border-radius:16px}
+  .comp-grid{border-radius:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-brand"><img src="logo.png" alt=""><span>Weighted<em>.</em></span></a>
+  <div class="nav-r">
+    <a href="#product">Product</a>
+    <a href="#lifestyle">Lifestyle</a>
+    <a href="#compare">Compare</a>
+    <a href="#waitlist" class="nav-btn">Join Waitlist</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-sub rv">Premium Weighted Athleisure</div>
+  <h1 class="rv d1">Weight-loss<br><i>without</i> thinking.</h1>
+  <p class="hero-p rv d2">The first hoodie with hidden resistance. Burn more calories just by wearing it.</p>
+  <div class="hero-ctas rv d3">
+    <button class="btn-a" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">Pre-Order &mdash; $98</button>
+    <button class="btn-b" onclick="document.getElementById('product').scrollIntoView({behavior:'smooth'})">Learn More</button>
+  </div>
+  <div class="hero-scroll rv d4"><span>Scroll</span><div></div></div>
+</section>
+
+<!-- PRODUCT HERO IMAGE -->
+<div class="product-hero rv">
+  <div class="product-hero-inner" id="phToggle" onclick="togglePH()">
+    <img src="hoodie-front.png" alt="Weighted Hoodie — Exterior" id="phFront" class="show">
+    <img src="hoodie-interior.png" alt="Weighted Hoodie — Interior" id="phBack" class="hide">
+    <div class="ph-label" id="phLabel">Click to see inside</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="sec sec-center" id="features">
+  <div class="label rv">Why It Works</div>
+  <div class="title rv d1">Engineered for<br>invisible training.</div>
+  <div class="features">
+    <div class="feat rv">
+      <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <h3>Hidden Weights</h3>
+      <p>Integrated pockets completely invisible from the outside.</p>
+    </div>
+    <div class="feat rv d1">
+      <div class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg></div>
+      <h3>Even Distribution</h3>
+      <p>No pressure points. Comfortable from morning to night.</p>
+    </div>
+    <div class="feat rv d2">
+      <div class="feat-icon"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></div>
+      <h3>Removable Inserts</h3>
+      <p>Pop weights out in seconds. Wear it either way.</p>
+    </div>
+    <div class="feat rv d3">
+      <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+      <h3>Breathable Fabric</h3>
+      <p>Athletic-grade, sweat-proof, built for all-day wear.</p>
+    </div>
+    <div class="feat rv d4">
+      <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+      <h3>Passive Burn</h3>
+      <p>Every step burns more. Walking, commuting, everything.</p>
+    </div>
+    <div class="feat rv d5">
+      <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3>Minimalist Design</h3>
+      <p>Clean black silhouette. Looks like a regular premium hoodie.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LIFESTYLE GALLERY -->
+<section class="gallery-sec" id="lifestyle">
+  <div class="gallery-header">
+    <div class="label rv">Your Life, Weighted</div>
+    <div class="title rv d1">One hoodie. Every scenario.</div>
+  </div>
+  <div class="gallery-track" id="gallery">
+    <div class="g-card"><img src="hiking.png" alt="Hiking"><div class="g-card-info"><div class="g-card-tag">Outdoor</div><h3>Hiking</h3><p>Trail-ready breathability and hidden resistance.</p></div></div>
+    <div class="g-card"><img src="hiking-detail.png" alt="Hiking Interior"><div class="g-card-info"><div class="g-card-tag">Interior</div><h3>Hiking Edition</h3><p>Discreet, breathable weighted pockets.</p></div></div>
+    <div class="g-card"><img src="cardio.png" alt="Cardio"><div class="g-card-info"><div class="g-card-tag">Gym</div><h3>Cardio</h3><p>Amplify every treadmill session.</p></div></div>
+    <div class="g-card"><img src="cardio-detail.png" alt="Cardio Interior"><div class="g-card-info"><div class="g-card-tag">Interior</div><h3>Cardio Edition</h3><p>Discreet, breathable weighted pockets.</p></div></div>
+    <div class="g-card"><img src="lifestyle.png" alt="Lifestyle"><div class="g-card-info"><div class="g-card-tag">Everyday</div><h3>Lifestyle</h3><p>Commute, errands, campus.</p></div></div>
+    <div class="g-card"><img src="lifestyle-detail.png" alt="Lifestyle Interior"><div class="g-card-info"><div class="g-card-tag">Interior</div><h3>Lifestyle Edition</h3><p>Discreet, breathable weighted pockets.</p></div></div>
+  </div>
+</section>
+
+<!-- PRODUCT DETAIL -->
+<section class="sec" id="product" style="background:var(--surface)">
+  <div class="detail">
+    <div class="detail-img rv"><img src="hoodie-interior.png" alt="Weighted Hoodie Interior"></div>
+    <div class="detail-body rv d2">
+      <div class="label">The Hoodie</div>
+      <div class="title">Resistance you can't see.<br>Results you can.</div>
+      <p>A premium weighted hoodie designed for everyday wear. Hidden weight pockets distribute resistance evenly so you burn more calories doing everything you already do.</p>
+      <ul class="detail-points">
+        <li>Hidden weight system integrated into lining</li>
+        <li>Removable weight inserts</li>
+        <li>Breathable, sweat-proof fabric</li>
+        <li>Base hoodie + optional heavy pack add-on</li>
+      </ul>
+      <div class="price-tag">$98 <small>CAD</small></div>
+      <div class="price-sub">Free shipping across Canada</div>
+      <button class="btn-a" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">Join the Waitlist</button>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="sec sec-center" id="compare">
+  <div class="label rv">Why Weighted.</div>
+  <div class="title rv d1">Not a vest. Not just a hoodie.</div>
+  <div class="subtitle rv d2">Both — done right.</div>
+  <div class="comp-grid rv d3">
+    <div class="comp-cell head">Feature</div><div class="comp-cell head">Weighted Vests</div><div class="comp-cell head">Weighted.</div>
+    <div class="comp-cell f">Appearance</div><div class="comp-cell bad">Bulky, visible</div><div class="comp-cell good">Sleek, discreet</div>
+    <div class="comp-cell f">Comfort</div><div class="comp-cell bad">Pressure points</div><div class="comp-cell good">Even distribution</div>
+    <div class="comp-cell f">Versatility</div><div class="comp-cell bad">Gym only</div><div class="comp-cell good">Anywhere</div>
+    <div class="comp-cell f">Style</div><div class="comp-cell bad">Tactical</div><div class="comp-cell good">Athleisure</div>
+    <div class="comp-cell f">Price</div><div class="comp-cell">$40 &ndash; $300+</div><div class="comp-cell good">$98 CAD</div>
+    <div class="comp-cell f">Removable</div><div class="comp-cell">Sometimes</div><div class="comp-cell good">Always</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="sec sec-center" style="background:var(--surface)">
+  <div class="label rv">The Numbers</div>
+  <div class="title rv d1">Built on real projections.</div>
+  <div class="stats-row rv d2">
+    <div class="stat"><div class="stat-n" data-t="98" data-p="$">$0</div><div class="stat-d">CAD per unit</div></div>
+    <div class="stat"><div class="stat-n" data-t="1375" data-c="1">0</div><div class="stat-d">Break-even units</div></div>
+    <div class="stat"><div class="stat-n" data-t="3000" data-s="+" data-c="1">0</div><div class="stat-d">Year 1 target</div></div>
+    <div class="stat"><div class="stat-n" data-t="54" data-p="$" data-s="K">$0</div><div class="stat-d">Year 1 profit</div></div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section class="sec sec-center" id="waitlist">
+  <div class="cta-box">
+    <div class="label rv">Be First</div>
+    <div class="title rv d1">Join the waitlist.</div>
+    <div class="subtitle rv d2">Early access, launch pricing, free shipping.</div>
+    <div class="cta-form rv d3">
+      <input type="email" placeholder="Your email" id="emailIn">
+      <button onclick="sub()" id="subBtn">Notify Me</button>
+    </div>
+    <div class="cta-ok" id="cOk">You're on the list.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-inner">
+    <div><div class="ft-logo"><img src="logo.png" alt=""><span>Weighted<em>.</em></span></div><div class="ft-tagline">Weight-loss without thinking.</div></div>
+    <div class="ft-col"><h4>Product</h4><a href="#product">The Hoodie</a><a href="#features">Features</a><a href="#compare">Compare</a></div>
+    <div class="ft-col"><h4>Company</h4><a href="#">About</a><a href="#">Our Story</a><a href="#">Press</a></div>
+    <div class="ft-col"><h4>Connect</h4><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Contact</a></div>
+  </div>
+  <div class="ft-btm"><span>2026 Weighted.</span><span>Designed in Canada</span></div>
+</footer>
+
+<script>
+// Nav
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('solid',scrollY>50));
+
+// Reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('v')}),{threshold:.1,rootMargin:'0px 0px -40px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// Product hero toggle
+let phOpen=false;
+function togglePH(){
+  phOpen=!phOpen;
+  const f=document.getElementById('phFront'),b=document.getElementById('phBack'),l=document.getElementById('phLabel');
+  if(phOpen){f.className='hide';b.className='show';l.textContent='Click to see exterior';}
+  else{f.className='show';b.className='hide';l.textContent='Click to see inside';}
+}
+
+// Gallery drag scroll
+const g=document.getElementById('gallery');let gDown=false,gX=0,gL=0;
+g.addEventListener('mousedown',e=>{gDown=true;gX=e.pageX-g.offsetLeft;gL=g.scrollLeft;g.style.cursor='grabbing';});
+g.addEventListener('mouseleave',()=>{gDown=false;g.style.cursor='grab';});
+g.addEventListener('mouseup',()=>{gDown=false;g.style.cursor='grab';});
+g.addEventListener('mousemove',e=>{if(!gDown)return;e.preventDefault();g.scrollLeft=gL-(e.pageX-g.offsetLeft-gX)*1.5;});
+
+// Counters
+const co=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting||en.target.dataset.done)return;en.target.dataset.done='1';const el=en.target,t=+el.dataset.t,p=el.dataset.p||'',s=el.dataset.s||'',cm=el.dataset.c==='1',dur=1400,st=performance.now();(function step(now){const pr=Math.min((now-st)/dur,1),ea=1-Math.pow(1-pr,3);let v=Math.floor(ea*t);if(cm)v=v.toLocaleString();el.textContent=p+v+s;if(pr<1)requestAnimationFrame(step);})(performance.now());}),{threshold:.5});
+document.querySelectorAll('.stat-n[data-t]').forEach(el=>co.observe(el));
+
+// Subscribe
+function sub(){const v=document.getElementById('emailIn').value;if(v&&v.includes('@')){document.getElementById('cOk').style.display='block';const b=document.getElementById('subBtn');b.textContent='Joined';b.style.opacity='.5';b.style.pointerEvents='none';}}
+document.getElementById('emailIn').addEventListener('keydown',e=>{if(e.key==='Enter')sub();});
+</script>
+</body>
+</html>
